@@ -25,11 +25,7 @@ def manage_position(players, board):
     position = board[player["position"]]
     match position["type"]:
         case "property":
-            if position["owner"] is None:
-                if (has_enough_money(player, position["price"])) and (ask_to_buy(position) == "y"):
-                    buy_property(player, position)
-            elif position["owner"] == other["name"]:
-                payment(player, position["rent"], other)
+            manage_property(player, position, other)
         case "tax":
             payment(player, position["amount"])
         case "jail":
@@ -77,4 +73,11 @@ def surprise_turn(players: dict, board: list):
             manage_position(players, board)
         case _:
             player["balance"] += card["amount"]
-        
+
+
+def manage_property(player: dict, position: dict, other: dict):
+    if position["owner"] is None:
+        if (has_enough_money(player, position["price"])) and (ask_to_buy(position) == "y"):
+            buy_property(player, position)
+    elif position["owner"] == other["name"]:
+        payment(player, position["rent"], other)
