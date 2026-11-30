@@ -29,7 +29,7 @@ def turn(players: dict, board: list):
     else:
         dices = throw_dices()
         move_position_value(player, sum(dices))
-        show_move(player, dices, board)
+        show_move(player, board, dices=dices)
         manage_full_round(player, board)
         manage_position(players, board)
     

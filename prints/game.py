@@ -11,7 +11,7 @@ def print_bought_meessege(player: dict, position: dict):
     
 
 def show_players(players: dict):
-    print(f"Balances: {players["current"]["name"]} {players["current"]["balance"]} NIS | {players["next"]["name"]} {players["next"]["balance"]} NIS")
+    print(f"Balances: {players["current"]["name"]} {players["current"]["balance"]} NIS | {players["next"]["name"]} {players["next"]["balance"]} NIS\n")
 
 
 def show_payment(player:dict, amount:int, other = None, position = None):
